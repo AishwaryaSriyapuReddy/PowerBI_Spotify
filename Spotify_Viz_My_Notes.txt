@@ -1,0 +1,325 @@
+Datafile: spotify history.csv:
+
+150,000 rows
+11 Columns
+9 years of data
+2015 to 2024
+---------------------
+Import as csv file.
+Always check if all rows are loaded
+Make sure data types are correct. Eg: date col should have datetime data type
+---------------------
+Click Transform Data, in View, check boxes - Col Distribution, Col Qty, Formula Bar, Col Profiling
+Check if there are no errors
+Check if empty values are valid
+---------------------
+Create 2 cols in main dataset, to extract date and time only.
+Track Played Date - change format to shortdate using ts
+Track Played Time - format to hh:mm:ss using ts
+----------------------
+Create a new table - Date, using Track Played Date
+Using formula:
+Change format to shortdate
+
+Calculate Year col from this date col
+
+Why need a date table if we already have a ts(timestamp) col in the dataset ?
+
+Need a PK date col where dates are not repeated for Year to Year, Month to Month analysis, time intelligence functions.
+---------------------
+Go to DM:
+
+Let us join these 2 tables:
+
+D&D Track Played Date from main table to Date from Date table, create relationship.
+
+Automatically, you see relationship. 
+
+You can see arrow is towards main table from Date table.What does this mean ?
+
+There is single date(PK) on Date col in Date table. But there are many same dates in Track Played Date col in main table.
+Means one row from date table filters many data from main table.
+
+Also it is recommended to have one to one, one to many or many to one rel in data modelling.
+Many to many will have multiple data and there are chances of duplication, take more time to load the data.
+
+This is very important step - DM. Understand the granularity, dataset, cols, data
+------------------------
+Start viz:
+
+Change background color of page to:
+
+Canvas background - #282626
+Alignment - Middle
+Transparency 0%
+
+Canvas settings:
+Type: Custom
+Height: 2200
+Width: 3300
+
+Below bar, zoom - fit to page
+---------------
+Import spotify image,
+height : 200
+width: 575
+-----------------
+Now, lets insert containers:
+
+insert shape -
+height 1833
+width 980
+
+Rounded corners - 3%
+
+Turn off border
+
+Color: 1F1A1A
+-----------------
+Insert a text box, enter Albums
+border off
+background color off
+Font - Cortel, 44
+Line color white
+-----------------
+Measure : Op is aggregation
+
+Column : It does row by row operation and gives op for every single row
+----------------
+First analysis is:
+1)Number of albums over time:
+
+For this lets create a measure No Of Albums using distinct count
+
+Insert another shape - box inside big container - height 510, width 900,  Rounded corners - 3%, color 282626
+-------------
+Create a card viz, add this measure and keep it in this container.
+Turn off background
+Turn off category label
+Font - Seige, 40
+Color Grey
+--------------------
+Copy paste Album textbox, edit as Albums played over time - font - cortel,28,grey
+--------------------
+2)No of albums listened by year
+Now create an area chart:
+x axis - Year
+y axis - No of albums
+
+turn off border, background, category label
+x axis: 
+turn off title
+semi bold
+color 
+
+y axis:
+turn off values and title
+turn off vertical gridlines
+go to lines - interpolation: smooth
+
+line width 6
+color 016722
+
+Turn on markers
+pixel size 12px
+color for markers 039432
+
+heigh of char - 355
+width - 865
+
+Turn on datalabels
+Color white, inc size, you'll see all data values.
+position - above
+
+But to just see min and max values, lets write a measure:  MinMax Albums Line Chart
+Now in values, instead of no of albums, select this measure
+-----------
+3)Latest vs previous year analysis:
+
+Create a measure: 
+LatestYearAlbums
+PreviousYearAlbums
+After this, lets do Year on Year analysis:
+Create a measure:
+PY and YOY Albums KPI
+
+Create a slicer - platforms
+------------
+Create 2 more new cols in date table - day, weekday_weekend
+create  donut chart for analyzing weekday vs weekend albums listened
+------------
+4)Top 5 albums
+bar chart
+----------------------------------------------
+
+Now, let us create same way viz for Artists as well:
+Create 2 more containers
+copy paste all charts, container, everything from first to second container
+
+Do same for Tracks as well
+------------------------------------------------
+Add some slicers at top
+---------------------------------------------------
+End of dashboard 1
+----------------------------
+Next dashboard: Listening patterns
+
+Add hour col in main table using track played time - hours
+
+Use a table:
+x - hours
+y - day
+
+here you see all days are not sequential, so lets create another measure.
+Day number
+Day number in a week
+
+Then sort under col tools - by day number in a week.
+-------------------------------------
+Create a table viz : Days vs Hours
+Bar chart : How many tracks played every hour
+Scatter plot : each dot represents a track
+----------------------------------
+Last dashboard : table
+Do drill down, hierarchy, drill through features
+-------------------------------------
+
+Presentation Points:
+---------------------
+Main dataset - spotify history.
+Created a date table to do analysis over time
+-------------
+See the business req once from PPT, understand, then read this notes from here.
+------------
+Dashboard 1: Overview
+
+No of albums
+
+Graph: Albums played over time
+
+Latest Year vs Previous Year:
+Total albums played latest year
+PY and YOY Albums KPI
+
+Graph: Donut chart
+Albums played - weekday vs weekend
+
+Top 5 Album Chart
+-----
+No of artists
+
+Graph: Artists played over time
+
+Latest Year vs Previous Year:
+Total artists played latest year
+PY and YOY artists KPI
+
+Graph: Donut chart
+artists played - weekday vs weekend
+
+Top 5 artists Chart
+-----
+No of tracks
+
+Graph: Tracks played over time
+
+Latest Year vs Previous Year:
+Total Tracks played latest year
+PY and YOY Tracks KPI
+
+Graph: Donut chart
+Tracks played - weekday vs weekend
+
+Top 5 Tracks Chart
+-----
+Slicers:
+
+Platform
+Shuffled
+Skipped
+----------------------
+Dashboard 2: Listening Patterns
+
+Analyze Listening hours vs days
+Created a table, did conditional formatting.
+
+You can analyze that 0-6 hrs, tracks are most played, less in morning and noon, more again from 16-23 hours. Time is in 24h format.
+
+Bar Chart to view no of tracks based on days, hours.
+
+Scatter Plot:
+Quadrant Analysis.
+Created x(avg listening time) and y axis(Track Frq)
+Analyzing Avg listening time vs Track Frequency
+
+Avg listening time in mins
+Track Freq is tracks played over time
+
+We can see how quadrant changes based on slicer values for Listening time and Track Freq 
+Each dot represents each track.
+We can see based on our selections, we can see how tracks change.
+
+We can see:
+1st quadrant : listening time is low; freq is high
+2nd quadrant : listening time is high; freq is high
+3rd quadrant : listening time is high; freq is low
+4th quadrant : listening time is low; freq is low
+
+We are concentrating on 2nd quadrant.This is important and here we do our analysis
+
+Created a measure CF Quadrant.
+CF Quadrant = 
+var avgtime = [Avg Listening Time in Minutues] <= 'Listening Time (min)'[Listening Time (min) Value]
+var trackfreq = [Track Frequency] >= 'Track Frequency (Parameter)'[Track Frequency (Parameter) Value]
+
+var result = 
+SWITCH(TRUE(),
+avgtime && trackfreq,1,        --low time high freq
+not avgtime && trackfreq,2,    --high time high freq
+not avgtime && not trackfreq,3, --high time low freq
+avgtime && not trackfreq, 4     --low time low freq
+)
+
+RETURN result
+-------------------
+var avgtime = [Avg Listening Time in Minutues] <= 'Listening Time (min)'[Listening Time (min) Value]
+var trackfreq = [Track Frequency] >= 'Track Frequency (Parameter)'[Track Frequency (Parameter) Value]
+
+These two var are designed based on those conditions <= , >=
+
+var avgtime = [Avg Listening Time in Minutues] <= 'Listening Time (min)'[Listening Time (min) Value]
+Here, [Avg Listening Time in Minutues] is the graph values actual y axis.'Listening Time (min)'[Listening Time (min) Value] is parameter value based on slicer for y axis(based on this y axis changes)) 
+var trackfreq = [Track Frequency] >= 'Track Frequency (Parameter)'[Track Frequency (Parameter) Value]
+Here, [Track Frequency] is the graph values actual x axis.'Track Frequency (Parameter)'[Track Frequency (Parameter) Value] is parameter value based on slicer for x axis(based on this x axis changes)) 
+
+avgtime && trackfreq,1,        --low time high freq --means op is 1 means 1 quadrant since the quadrant has both avgtime and trackfreq
+not avgtime && trackfreq,2,    --high time high freq
+not avgtime && not trackfreq,3, --high time low freq
+avgtime && not trackfreq, 4     --low time low freq
+
+
+
+
+----
+Created slicers:
+Year
+--------------------------
+Dashboard 3: Details
+
+Detailed table rep of no of albums, artists, tracks, milliseconds played, avg time in mins
+
+We can use this for drill through feature from other dashboards.
+Di drill up, down, hierarchy.
+
+---------
+Youtube reference:
+
+Part 1:
+https://www.youtube.com/watch?v=D4swB6z8mC4
+
+Part 2:
+https://www.youtube.com/watch?v=TelcpllqbBc
+
+
+
+
